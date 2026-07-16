@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "author": "Groupe CuveGuard",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp32",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "hcsr04",
+      "top": -120,
+      "left": 300,
+      "attrs": { "distance": "10" }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht22",
+      "top": -120,
+      "left": 480,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay1",
+      "top": 120,
+      "left": 300,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_pump",
+      "top": 120,
+      "left": 480,
+      "attrs": { "color": "green", "label": "PUMP" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 140,
+      "left": 500,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_alert",
+      "top": 250,
+      "left": 480,
+      "attrs": { "color": "red", "label": "ALERT" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 270,
+      "left": 500,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer1",
+      "top": 250,
+      "left": 300,
+      "attrs": { "volume": "0.1" }
+    }
+  ],
+  "connections": [
+    ["esp32:TX0", "$serialMonitor:RX", "", []],
+    ["esp32:RX0", "$serialMonitor:TX", "", []],
+
+    ["esp32:D5",   "hcsr04:trig", "green",  ["v0"]],
+    ["esp32:D18",  "hcsr04:echo", "yellow", ["v0"]],
+    ["esp32:3V3",  "hcsr04:vcc",  "red",    ["v0"]],
+    ["esp32:GND.1","hcsr04:gnd",  "black",  ["v0"]],
+
+    ["esp32:D15",  "dht22:SDA", "blue",  ["v0"]],
+    ["esp32:3V3",  "dht22:VCC", "red",   ["v0"]],
+    ["esp32:GND.2","dht22:GND", "black", ["v0"]],
+
+    ["esp32:D4",    "relay1:IN",  "orange", ["v0"]],
+    ["esp32:5V",    "relay1:VCC", "red",    ["v0"]],
+    ["esp32:GND.3", "relay1:GND", "black",  ["v0"]],
+
+    ["esp32:D2",  "led_pump:A", "orange", ["v0"]],
+    ["led_pump:C", "r1:1", "black", ["v0"]],
+    ["r1:2", "esp32:GND.3", "black", ["v0"]],
+
+    ["esp32:D16", "led_alert:A", "orange", ["v0"]],
+    ["led_alert:C", "r2:1", "black", ["v0"]],
+    ["r2:2", "esp32:GND.3", "black", ["v0"]],
+
+    ["esp32:D17", "buzzer1:1", "orange", ["v0"]],
+    ["esp32:GND.3", "buzzer1:2", "black", ["v0"]]
+  ],
+  "dependencies": {}
+}
